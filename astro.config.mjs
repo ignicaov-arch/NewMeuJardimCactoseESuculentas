@@ -8,7 +8,7 @@ export default defineConfig({
   trailingSlash: 'never',
   integrations: [react()],
   build: {
-    format: 'directory',
+    format: 'file',
     inlineStylesheets: 'never'
   },
   vite: {
