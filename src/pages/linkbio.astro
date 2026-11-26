@@ -1,0 +1,174 @@
+---
+import '../styles/site.css';
+import '../styles/sections.css';
+import '../styles/mobile-polish.css';
+import '../styles/linkbio.css';
+import { BRAND } from '../data/brand';
+import { buildSiteSchemaGraph } from '../domain/seoSchema';
+import { sanitizeUrl } from '../domain/whatsapp';
+import CookieConsent from '../components/CookieConsent';
+import WhatsAppFloat from '../components/WhatsAppFloat';
+import LinkBioCards from '../components/linkbio/LinkBioCards';
+import LinkBioHero from '../components/linkbio/LinkBioHero';
+import LinkBioShowcase from '../components/linkbio/LinkBioShowcase';
+
+const schemaJson = buildSiteSchemaGraph('linkbio');
+const speculationJson = JSON.stringify({
+  prerender: [{ urls: ['/'], eagerness: 'moderate' }]
+});
+const safeInstagramHref = sanitizeUrl(BRAND.instagramUrl);
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Links Oficiais | Meu Jardim Cactos e Suculentas</title>
+  <meta
+    name="description"
+    content="Vendas online no WhatsApp, suculentas raras e importadas, Mini Jardim na Taça, lembrancinhas, endereço em Santa Eugênia II e horários em Lagoa da Prata."
+  />
+  <meta name="author" content={BRAND.founder} />
+  <meta
+    name="robots"
+    content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+  />
+  <link rel="canonical" href="https://newmeujardimcactoseesuculentas.pages.dev/linkbio" />
+  <meta property="og:type" content="profile" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content={BRAND.fullName} />
+  <meta property="og:url" content="https://newmeujardimcactoseesuculentas.pages.dev/linkbio" />
+  <meta property="og:title" content="Links Oficiais | Meu Jardim Cactos e Suculentas" />
+  <meta
+    property="og:description"
+    content="Novidades toda semana em cactos e suculentas raras, arranjos artesanais, lembrancinhas e substratos com a Elizangela em Lagoa da Prata."
+  />
+  <meta
+    property="og:image"
+    content="https://newmeujardimcactoseesuculentas.pages.dev/img/og-meujardim-1200x630.webp"
+  />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#F7F8F4" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <script is:inline type="application/ld+json" set:html={schemaJson.replace(/</g, '\\u003c')} />
+  <script is:inline type="speculationrules" set:html={speculationJson.replace(/</g, '\\u003c')} />
+</head>
+<body class="linkbio-page">
+  <header class="linkbio-topbar">
+    <a class="linkbio-topbar__link text-current" href="/" style="color: #0B3D28;">
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        vector-effect="non-scaling-stroke"
+      >
+        <path d="M19 12H5M11 18l-6-6 6-6" vector-effect="non-scaling-stroke" />
+      </svg>
+      <span>Site completo</span>
+    </a>
+
+    <a
+      class="linkbio-topbar__link text-current"
+      href={safeInstagramHref}
+      target="_blank"
+      rel="noopener noreferrer"
+      style="color: #0B3D28;"
+    >
+      <span>{BRAND.instagramHandle}</span>
+    </a>
+  </header>
+
+  <main class="linkbio-main max-w-4xl" id="conteudo-linkbio">
+    <LinkBioHero>
+      <h1 class="linkbio-hero__title">
+        Meu Jardim <em>Cactos &amp; Suculentas</em>
+      </h1>
+    </LinkBioHero>
+
+    <LinkBioCards />
+    <LinkBioShowcase />
+
+    <section class="linkbio-panel revela" aria-labelledby="horarios-linkbio">
+      <h2 id="horarios-linkbio" style="font-size: 1rem; font-weight: 500; margin: 0 0 0.35rem;">
+        Horários de atendimento e vendas online
+      </h2>
+      <table class="linkbio-table">
+        <thead>
+          <tr>
+            <th scope="col">Período</th>
+            <th scope="col">Atendimento</th>
+            <th scope="col">Modalidade</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Segunda a sexta</td>
+            <td>09:00 às 18:30</td>
+            <td>Loja aberta e WhatsApp</td>
+          </tr>
+          <tr>
+            <td>Sábado</td>
+            <td>09:00 às 18:00</td>
+            <td>Atendimento presencial</td>
+          </tr>
+          <tr>
+            <td>Domingo</td>
+            <td>Fechado</td>
+            <td>Mensagens no WhatsApp</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="margin: 0.7rem 0 0; font-size: 0.8rem; color: #425B4E;">
+        {BRAND.address.full} · Atualizado em{' '}
+        <time datetime={BRAND.updatedIso}>{BRAND.updatedDisplay}</time>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="linkbio-footer">
+    <p style="margin: 0 0 0.75rem;">
+      © 2026 {BRAND.name} · {BRAND.subtitle} · {BRAND.address.city} - {BRAND.address.state}.
+    </p>
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem;">
+      <a class="linkbio-topbar__link text-current" href="/" style="color: #0B3D28;">
+        Página Inicial
+      </a>
+      <a class="linkbio-topbar__link text-current" href="/#duvidas" style="color: #0B3D28;">
+        Dúvidas Frequentes
+      </a>
+      <button
+        type="button"
+        id="btn-preferencias-cookies"
+        class="linkbio-topbar__link cursor-pointer"
+        style="color: #0B3D28;"
+      >
+        Preferências LGPD
+      </button>
+    </div>
+  </footer>
+
+  <CookieConsent />
+  <WhatsAppFloat />
+
+  <script>
+    import '../scripts/smoothMotion';
+    import '../scripts/interactions';
+  </script>
+</body>
+</html>

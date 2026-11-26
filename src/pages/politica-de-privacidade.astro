@@ -1,0 +1,124 @@
+---
+import '../styles/site.css';
+import '../styles/sections.css';
+import '../styles/mobile-polish.css';
+import { BRAND } from '../data/brand';
+import { buildSiteSchemaGraph } from '../domain/seoSchema';
+import { buildWhatsAppUrl, sanitizeUrl } from '../domain/whatsapp';
+import CookieConsent from '../components/CookieConsent';
+import FooterSection from '../components/FooterSection';
+import HeaderBar from '../components/HeaderBar';
+import WhatsAppFloat from '../components/WhatsAppFloat';
+
+const schemaJson = buildSiteSchemaGraph('privacy');
+const safeWaHref = sanitizeUrl(
+  buildWhatsAppUrl('Olá! Gostaria de falar sobre privacidade e dados (LGPD).')
+);
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Privacidade e LGPD | Meu Jardim Cactos e Suculentas</title>
+  <meta
+    name="description"
+    content="Política de privacidade, minimização de dados e direitos do titular segundo a LGPD no site oficial Meu Jardim Cactos e Suculentas em Lagoa da Prata."
+  />
+  <meta name="author" content={BRAND.founder} />
+  <meta
+    name="robots"
+    content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+  />
+  <link
+    rel="canonical"
+    href="https://newmeujardimcactoseesuculentas.pages.dev/politica-de-privacidade"
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content={BRAND.fullName} />
+  <meta
+    property="og:url"
+    content="https://newmeujardimcactoseesuculentas.pages.dev/politica-de-privacidade"
+  />
+  <meta property="og:title" content="Privacidade e LGPD | Meu Jardim Cactos e Suculentas" />
+  <meta
+    property="og:description"
+    content="Transparência sobre dados de contato e preferências de navegação no Meu Jardim Cactos e Suculentas."
+  />
+  <meta
+    property="og:image"
+    content="https://newmeujardimcactoseesuculentas.pages.dev/img/og-meujardim-1200x630.webp"
+  />
+  <meta name="theme-color" content="#0B3D28" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <script is:inline type="application/ld+json" set:html={schemaJson.replace(/</g, '\\u003c')} />
+</head>
+<body>
+  <header class="topo is-rolou" id="topo">
+    <HeaderBar isHome={false} />
+  </header>
+
+  <main
+    id="conteudo-principal"
+    class="wrap max-w-4xl"
+    style="padding-top: clamp(114px, 14vh, 152px); padding-bottom: 84px;"
+  >
+    <article style="max-width: 720px; display: grid; gap: 20px;">
+      <p class="sobrelinha">Transparência e LGPD</p>
+      <h1 class="titulo-l" style="margin-top: 4px;">
+        Política de <em>Privacidade</em>
+      </h1>
+      <p>
+        O site oficial de <strong>{BRAND.fullName}</strong> respeita a Lei Geral de Proteção de
+        Dados Pessoais (Lei nº 13.709/2018) e adota o princípio da minimização: nenhum formulário
+        coleta dados sensíveis automaticamente em segundo plano.
+      </p>
+      <p>
+        Ao preencher o formulário de solicitação de atendimento, as informações digitadas servem
+        exclusivamente para montar a mensagem de WhatsApp que você próprio confirma e envia para{' '}
+        {BRAND.phoneDisplay}.
+      </p>
+      <p>
+        Suas preferências de consentimento ficam salvas localmente no navegador e podem ser
+        revogadas a qualquer momento pelo botão <strong>Preferências LGPD</strong> no rodapé.
+      </p>
+      <p>
+        Para exercer os direitos previstos no Art. 18 da LGPD (confirmação, acesso, correção ou
+        eliminação de dados de atendimento), fale com nosso Encarregado de Dados pelo canal
+        oficial:{' '}
+        <a href={safeWaHref} target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">
+          WhatsApp {BRAND.phoneDisplay}
+        </a>{' '}
+        ou presencialmente em {BRAND.address.full}.
+      </p>
+      <p style="font-size: 14px; color: var(--texto-suave);">
+        Atualizado em <time dateTime={BRAND.updatedIso}>{BRAND.updatedDisplay}</time>.
+      </p>
+      <div style="margin-top: 12px;">
+        <a class="botao" href="/">Voltar para a página inicial</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="rodape">
+    <FooterSection isHome={false} />
+  </footer>
+
+  <CookieConsent />
+  <WhatsAppFloat />
+
+  <script>
+    import '../scripts/smoothMotion';
+    import '../scripts/interactions';
+  </script>
+</body>
+</html>

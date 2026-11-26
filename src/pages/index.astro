@@ -1,0 +1,128 @@
+---
+import '../styles/site.css';
+import '../styles/sections.css';
+import '../styles/mobile-polish.css';
+import { BRAND } from '../data/brand';
+import { buildSiteSchemaGraph } from '../domain/seoSchema';
+import AboutSection from '../components/AboutSection';
+import CollectionsSection from '../components/CollectionsSection';
+import CookieConsent from '../components/CookieConsent';
+import CultivationSection from '../components/CultivationSection';
+import FaqSection from '../components/FaqSection';
+import FooterSection from '../components/FooterSection';
+import HeaderBar from '../components/HeaderBar';
+import HeroSection from '../components/HeroSection';
+import InquirySection from '../components/InquirySection';
+import PortfolioGallery from '../components/PortfolioGallery';
+import ProcessTimeline from '../components/ProcessTimeline';
+import TestimonialsSection from '../components/TestimonialsSection';
+import WhatsAppFloat from '../components/WhatsAppFloat';
+
+const schemaJson = buildSiteSchemaGraph('home');
+const speculationJson = JSON.stringify({
+  prerender: [
+    {
+      where: {
+        and: [{ href_matches: '/*' }, { not: { href_matches: '/api/*' } }]
+      },
+      eagerness: 'moderate'
+    }
+  ]
+});
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Meu Jardim | Cactos e Suculentas Raras em Lagoa da Prata</title>
+  <meta
+    name="description"
+    content="Cactos e suculentas raras e importadas, Mini Jardins na Taça, vasos, lembrancinhas e substratos em Santa Eugênia II, Lagoa da Prata. Peça pelo WhatsApp."
+  />
+  <meta name="author" content={BRAND.founder} />
+  <meta
+    name="robots"
+    content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+  />
+  <link rel="canonical" href="https://newmeujardimcactoseesuculentas.pages.dev/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content={BRAND.fullName} />
+  <meta property="og:url" content="https://newmeujardimcactoseesuculentas.pages.dev/" />
+  <meta property="og:title" content="Meu Jardim | Cactos e Suculentas Raras em Lagoa da Prata" />
+  <meta
+    property="og:description"
+    content="Especialistas em cactos e suculentas raras e importadas, mini jardins na taça e vasos de cerâmica, lembrancinhas e insumos na R. José de Castro Teixeira, 194."
+  />
+  <meta
+    property="og:image"
+    content="https://newmeujardimcactoseesuculentas.pages.dev/img/og-meujardim-1200x630.webp"
+  />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Meu Jardim | Cactos e Suculentas Raras em Lagoa da Prata" />
+  <meta
+    name="twitter:description"
+    content="Cactos e suculentas raras e importadas, mini jardins e lembrancinhas em Lagoa da Prata, MG."
+  />
+  <meta
+    name="twitter:image"
+    content="https://newmeujardimcactoseesuculentas.pages.dev/img/og-meujardim-1200x630.webp"
+  />
+  <meta name="theme-color" content="#0B3D28" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link
+    rel="preload"
+    as="image"
+    href="/img/hero.webp"
+    imagesrcset="/img/hero-800.webp 800w, /img/hero.webp 1600w"
+    imagesizes="100vw"
+    fetchpriority="high"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <script is:inline type="application/ld+json" set:html={schemaJson.replace(/</g, '\\u003c')} />
+  <script is:inline type="speculationrules" set:html={speculationJson.replace(/</g, '\\u003c')} />
+</head>
+<body>
+  <header class="topo" id="topo">
+    <HeaderBar isHome={true} />
+  </header>
+
+  <main id="conteudo-principal" class="max-w-7xl">
+    <HeroSection>
+      <h1 class="titulo-xl surge">
+        Raras, vivas,<br />feitas <em>para colecionar.</em>
+      </h1>
+    </HeroSection>
+    <PortfolioGallery />
+    <AboutSection />
+    <CultivationSection />
+    <CollectionsSection />
+    <ProcessTimeline />
+    <TestimonialsSection />
+    <FaqSection />
+    <InquirySection />
+  </main>
+
+  <footer class="rodape">
+    <FooterSection isHome={true} />
+  </footer>
+
+  <CookieConsent />
+  <WhatsAppFloat />
+
+  <script>
+    import '../scripts/smoothMotion';
+    import '../scripts/interactions';
+  </script>
+</body>
+</html>

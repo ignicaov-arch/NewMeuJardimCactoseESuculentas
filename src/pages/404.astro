@@ -1,0 +1,110 @@
+---
+import '../styles/site.css';
+import '../styles/sections.css';
+import '../styles/mobile-polish.css';
+import { BRAND } from '../data/brand';
+import { buildSiteSchemaGraph } from '../domain/seoSchema';
+import { buildWhatsAppUrl, sanitizeUrl } from '../domain/whatsapp';
+import CookieConsent from '../components/CookieConsent';
+import FooterSection from '../components/FooterSection';
+import HeaderBar from '../components/HeaderBar';
+import WhatsAppFloat from '../components/WhatsAppFloat';
+
+const schemaJson = buildSiteSchemaGraph('notfound');
+const helpHref = sanitizeUrl(
+  buildWhatsAppUrl(
+    'Olá, Elizangela! Acessei uma página indisponível no site do Meu Jardim e gostaria de ver as novidades da semana.'
+  )
+);
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Página Não Encontrada | Meu Jardim Cactos e Suculentas</title>
+  <meta
+    name="description"
+    content="O endereço procurado mudou de lugar. Volte para o catálogo de cactos e suculentas raras do Meu Jardim ou fale com a Elizangela no WhatsApp."
+  />
+  <meta name="author" content={BRAND.founder} />
+  <meta
+    name="robots"
+    content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+  />
+  <link rel="canonical" href="https://newmeujardimcactoseesuculentas.pages.dev/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content={BRAND.fullName} />
+  <meta property="og:url" content="https://newmeujardimcactoseesuculentas.pages.dev/" />
+  <meta property="og:title" content="Página Não Encontrada | Meu Jardim Cactos e Suculentas" />
+  <meta
+    property="og:description"
+    content="Cactos e suculentas raras e importadas, mini jardins e lembrancinhas em Santa Eugênia II, Lagoa da Prata."
+  />
+  <meta
+    property="og:image"
+    content="https://newmeujardimcactoseesuculentas.pages.dev/img/og-meujardim-1200x630.webp"
+  />
+  <meta name="theme-color" content="#0B3D28" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <script is:inline type="application/ld+json" set:html={schemaJson.replace(/</g, '\\u003c')} />
+</head>
+<body>
+  <header class="topo is-rolou" id="topo">
+    <HeaderBar isHome={false} />
+  </header>
+
+  <main
+    class="wrap max-w-4xl"
+    style="padding-top: clamp(114px, 15vh, 152px); padding-bottom: 84px; text-align: center;"
+  >
+    <section
+      style="padding: clamp(32px, 5vw, 64px); border: 1px solid var(--linha); background: var(--papel);"
+    >
+      <p class="sobrelinha">Erro 404 · Caminho não encontrado</p>
+      <h1 class="titulo-l">
+        Essa muda mudou de vaso, mas <em>o jardim continua aberto.</em>
+      </h1>
+      <p style="max-width: 580px; margin: 22px auto 32px; color: var(--texto-suave);">
+        O endereço que você tentou abrir não existe ou foi atualizado. Volte para a vitrine
+        principal, acesse os links rápidos da loja ou chame a Elizangela pelo WhatsApp.
+      </p>
+
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;">
+        <a class="botao" href="/">Página inicial</a>
+        <a class="botao botao--linha" href="/linkbio">Abrir Links (/linkbio)</a>
+        <a
+          class="botao text-white"
+          href={helpHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          style="color: #F7F8F4;"
+        >
+          Chamar no WhatsApp
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <FooterSection isHome={false} />
+  </footer>
+
+  <CookieConsent />
+  <WhatsAppFloat />
+
+  <script>
+    import '../scripts/smoothMotion';
+    import '../scripts/interactions';
+  </script>
+</body>
+</html>

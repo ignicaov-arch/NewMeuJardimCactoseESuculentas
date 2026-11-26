@@ -1,0 +1,27 @@
+:root {
+  --marfim: #F7F8F4;
+  --papel: #EBF1EA;
+  --floresta: #0B3D28;
+  --salvia-escura: #115337;
+  --esmeralda: #158052;
+  --broto: #7CB342;
+  --broto-claro: #A5D66B;
+  --texto: #0B3D28;
+  --texto-suave: #425B4E;
+  --terracota: #158052;
+  --terracota-clara: #A5D66B;
+  --linha: rgba(11, 61, 40, 0.14);
+  --linha-clara: rgba(247, 248, 244, 0.2);
+
+  --fonte-titulo: 'Cormorant Garamond', 'Times New Roman', serif;
+  --fonte-texto: 'Jost', system-ui, sans-serif;
+
+  --largura: 1320px;
+  --respiro: clamp(88px, 10vw, 152px);
+
+  --card-pad: 16px;
+  --child-radius: 14px;
+  --parent-radius: calc(var(--child-radius) + var(--card-pad));
+
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+}
