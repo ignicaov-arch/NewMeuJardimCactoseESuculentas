@@ -43,23 +43,36 @@ export function setupScrollReveals(manualReduced: boolean): void {
     return;
   }
 
+  const revealElement = (el: HTMLElement): void => {
+    if (el.classList.contains('is-visivel')) return;
+    el.classList.add('is-visivel');
+    el.querySelectorAll<HTMLElement>('.conta').forEach((counter) => animateCounter(counter, false));
+    observer.unobserve(el);
+  };
+
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
-        const el = entry.target as HTMLElement;
-        el.classList.add('is-visivel');
-        el.querySelectorAll<HTMLElement>('.conta').forEach((counter) => animateCounter(counter, false));
-        observer.unobserve(el);
+        revealElement(entry.target as HTMLElement);
       });
     },
     { rootMargin: '0px 0px -6% 0px', threshold: 0.08 }
   );
 
+  const revealAboveOrInView = (): void => {
+    const limit = window.innerHeight * 0.98;
+    targets.forEach((el) => {
+      if (el.getBoundingClientRect().top <= limit) revealElement(el);
+    });
+  };
+
+  window.addEventListener('scroll', revealAboveOrInView, { passive: true });
   targets.forEach((el, index) => {
     if (el.classList.contains('revela')) {
-      el.style.transitionDelay = `${(index % 2) * 0.1}s`;
+      el.style.transitionDelay = `${(index % 2) * 0.08}s`;
     }
     observer.observe(el);
   });
+  revealAboveOrInView();
 }

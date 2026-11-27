@@ -8,7 +8,7 @@
   --broto-claro: #A5D66B;
   --texto: #0B3D28;
   --texto-suave: #425B4E;
-  --terracota: #158052;
+  --terracota: #116943;
   --terracota-clara: #A5D66B;
   --linha: rgba(11, 61, 40, 0.14);
   --linha-clara: rgba(247, 248, 244, 0.2);
@@ -24,4 +24,7 @@
   --parent-radius: calc(var(--child-radius) + var(--card-pad));
 
   --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --scrollbar-thumb: rgba(11, 61, 40, 0.36);
+  --scrollbar-thumb-hover: rgba(11, 61, 40, 0.58);
+  --scrollbar-track: #EBF1EA;
 }

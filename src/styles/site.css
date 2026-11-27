@@ -2,13 +2,23 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html {
-  scrollbar-width: none;
+  color-scheme: light;
+  scrollbar-width: auto;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
   -webkit-text-size-adjust: 100%;
 }
-html::-webkit-scrollbar { display: none; }
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 999px;
+    border: 2px solid var(--scrollbar-track);
+  }
+  ::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-thumb-hover); }
+}
 body {
   margin: 0;
-  -ms-overflow-style: none;
   background: var(--marfim);
   color: var(--texto);
   font-family: var(--fonte-texto);
@@ -86,11 +96,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
   position: fixed;
   inset: 0 0 auto;
   z-index: 50;
+  background: rgba(11, 61, 40, 0.88);
   color: var(--marfim);
-  transition: background 0.38s var(--ease-cinematic), color 0.38s ease, box-shadow 0.38s ease;
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  transition: background 0.18s var(--ease-cinematic), color 0.18s ease, box-shadow 0.18s ease;
 }
 .topo.is-rolou {
-  background: rgba(247, 248, 244, 0.92);
+  background: rgba(247, 248, 244, 0.94);
   color: var(--floresta);
   backdrop-filter: saturate(180%) blur(18px);
   -webkit-backdrop-filter: saturate(180%) blur(18px);
@@ -106,11 +119,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .menu { display: flex; gap: 24px; }
 .menu a, .topo__cta {
   font-size: 11.5px;
+  font-weight: 500;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   text-decoration: none;
-  opacity: 0.9;
-  transition: opacity 0.2s ease, color 0.2s ease;
+  color: inherit;
+  opacity: 1;
+  transition: opacity 0.18s ease, color 0.18s ease;
 }
 .menu a:hover, .topo__cta:hover { opacity: 1; }
 .marca {

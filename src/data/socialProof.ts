@@ -1,9 +1,14 @@
 export interface GoogleReview {
   readonly id: string;
-  readonly quote: string;
-  readonly author: string;
-  readonly role: string;
-  readonly featured?: boolean;
+  readonly reviewId: string;
+  readonly authorName: string;
+  readonly authorUri: string;
+  readonly authorPhoto: string;
+  readonly guideBadge: string;
+  readonly rating: 5;
+  readonly text: string;
+  readonly relativeTime: string;
+  readonly publishTime: string;
 }
 
 export interface FaqEntry {
@@ -13,26 +18,136 @@ export interface FaqEntry {
 
 export const GOOGLE_REVIEWS: readonly GoogleReview[] = [
   {
-    id: 'rev-1',
-    featured: true,
-    quote:
-      '“O local é um charme e tem muita variedade de suculentas raras e importadas! Fui atendida pela Elizangela que é fantástica e explica cada cuidado no cultivo.”',
-    author: 'Laila Oliveira',
-    role: 'Local Guide · 5 estrelas no Google'
+    id: 'rev-sergio',
+    reviewId: 'gmn-sergio-paoliello',
+    authorName: 'Sergio Paoliello',
+    authorUri: 'https://www.google.com/maps/contrib/114485943815646585169/reviews',
+    authorPhoto: '',
+    guideBadge: 'Local Guide · 22 avaliações',
+    rating: 5,
+    text: 'Lindas suculentas e atendimento de excelência',
+    relativeTime: '3 anos atrás',
+    publishTime: '2023-06-15T12:00:00.000Z'
   },
   {
-    id: 'rev-2',
-    quote:
-      '“Excelente atendimento e cuidado, minhas plantas sempre vieram saudáveis! O atendimento da Elizangela é sem igual.”',
-    author: 'Ana Carolina Medeiros',
-    role: 'Avaliação verificada · 5 estrelas no Google'
+    id: 'rev-joao',
+    reviewId: 'gmn-joao-kudo',
+    authorName: 'Joao Kudo',
+    authorUri: 'https://www.google.com/maps/contrib/106684170157764489855/reviews',
+    authorPhoto: '',
+    guideBadge: 'Local Guide · 21 avaliações',
+    rating: 5,
+    text: 'Minha esposa gosta de comprar suculentas',
+    relativeTime: '3 anos atrás',
+    publishTime: '2023-05-10T12:00:00.000Z'
   },
   {
-    id: 'rev-3',
-    quote:
-      '“Excelente atendimento, suculenta de muito boa qualidade e preços ótimos.”',
-    author: 'Hevelim Soares',
-    role: 'Avaliação verificada · 5 estrelas no Google'
+    id: 'rev-small',
+    reviewId: 'gmn-small-cactus',
+    authorName: 'Small Cactus',
+    authorUri: 'https://www.google.com/maps/contrib/103074793810745902399/reviews',
+    authorPhoto: '',
+    guideBadge: 'Local Guide · 37 avaliações · 97 fotos',
+    rating: 5,
+    text: 'Local excelente, fenomenal diversidade de plantas.',
+    relativeTime: '4 anos atrás',
+    publishTime: '2022-08-20T12:00:00.000Z'
+  },
+  {
+    id: 'rev-clever',
+    reviewId: 'gmn-clever-ferreira',
+    authorName: 'Clever Ferreira',
+    authorUri: 'https://www.google.com/maps/contrib/110145074220533659402/reviews',
+    authorPhoto: '',
+    guideBadge: 'Avaliação verificada · 5 avaliações',
+    rating: 5,
+    text: 'Ótima',
+    relativeTime: '4 anos atrás',
+    publishTime: '2022-05-12T12:00:00.000Z'
+  },
+  {
+    id: 'rev-laila',
+    reviewId: 'gmn-laila-oliveira',
+    authorName: 'Laila Oliveira',
+    authorUri: 'https://www.google.com/maps/contrib/117630823974168611045/reviews',
+    authorPhoto: '',
+    guideBadge: 'Local Guide · 42 avaliações · 170 fotos',
+    rating: 5,
+    text: 'Descobri esse paraíso das suculentas através do Patrocinados do Instagram... e que grata surpresa! O local é um charme e tem muita variedade de suculentas raras e importadas! Fui atendida pela Elizangela que é uma pessoa fantástica, muito educada, solícita e com vasto conhecimento acerca de suculentas e rosas do Deserto. A atenção com que fui atendida me encantou, principalmente quanto a explicação detalhadas dos cuidados no cultivo, esclarecendo todas as dúvidas e se dispondo a buscar exemplares raros para minha coleção. Me tornei cliente e recomedo a todos os colecionadores!',
+    relativeTime: '5 anos atrás',
+    publishTime: '2021-10-18T12:00:00.000Z'
+  },
+  {
+    id: 'rev-ana',
+    reviewId: 'gmn-ana-carolina-medeiros',
+    authorName: 'Ana Carolina Medeiros',
+    authorUri: 'https://www.google.com/maps/contrib/109468879119949155944/reviews',
+    authorPhoto: '',
+    guideBadge: 'Avaliação verificada · Google Maps',
+    rating: 5,
+    text: 'Excelente atendimento e cuidado, minhas plantas sempre vieram saudáveis! O atendimento da Elisangela é sem igual.',
+    relativeTime: '5 anos atrás',
+    publishTime: '2021-09-14T12:00:00.000Z'
+  },
+  {
+    id: 'rev-hevelim',
+    reviewId: 'gmn-hevelim-soares',
+    authorName: 'Hevelim Soares',
+    authorUri: 'https://www.google.com/maps/contrib/100449263809590635661/reviews',
+    authorPhoto: '',
+    guideBadge: 'Avaliação verificada · 2 avaliações',
+    rating: 5,
+    text: 'Excelente atendimento, suculenta de muito boa qualidade, e preços ótimos.',
+    relativeTime: '5 anos atrás',
+    publishTime: '2021-08-22T12:00:00.000Z'
+  },
+  {
+    id: 'rev-guilherme',
+    reviewId: 'gmn-guilherme-magno',
+    authorName: 'Guilherme Magno',
+    authorUri: 'https://www.google.com/maps/contrib/115469363317223384416/reviews',
+    authorPhoto: '',
+    guideBadge: 'Avaliação verificada · 6 avaliações · 2 fotos',
+    rating: 5,
+    text: 'Muito bonito as mudas, e o preço super em conta!',
+    relativeTime: '5 anos atrás',
+    publishTime: '2021-07-19T12:00:00.000Z'
+  },
+  {
+    id: 'rev-sonia',
+    reviewId: 'gmn-sonia-bueno',
+    authorName: 'Sonia Bueno',
+    authorUri: 'https://www.google.com/maps/contrib/100128824235557641217/reviews',
+    authorPhoto: '',
+    guideBadge: 'Local Guide · 37 avaliações · 23 fotos',
+    rating: 5,
+    text: 'Suculentas e cactos de várias vale a pena visitar.',
+    relativeTime: '5 anos atrás',
+    publishTime: '2021-06-15T12:00:00.000Z'
+  },
+  {
+    id: 'rev-osvaldo',
+    reviewId: 'gmn-osvaldo-costa',
+    authorName: 'Osvaldo Costa',
+    authorUri: 'https://www.google.com/maps/contrib/100779346820078449946/reviews',
+    authorPhoto: '',
+    guideBadge: 'Avaliação verificada · 9 avaliações · 2 fotos',
+    rating: 5,
+    text: 'Fomos muito bem tratados, a proprietária é muito atenciosa e muito cordial. Super indico!!!',
+    relativeTime: '5 anos atrás',
+    publishTime: '2021-05-11T12:00:00.000Z'
+  },
+  {
+    id: 'rev-cj',
+    reviewId: 'gmn-c-j',
+    authorName: 'C J',
+    authorUri: 'https://www.google.com/maps/contrib/106697367990167887515/reviews',
+    authorPhoto: '',
+    guideBadge: 'Avaliação verificada · 2 avaliações',
+    rating: 5,
+    text: 'Perfeito',
+    relativeTime: '5 anos atrás',
+    publishTime: '2021-04-08T12:00:00.000Z'
   }
 ];
 

@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "projectType": "site",
-  "description": "Site institucional e LinkBio oficial Meu Jardim Cactos e Suculentas | Green Vidal Floricultura em Lagoa da Prata - MG",
+  "description": "Site institucional e LinkBio oficial Meu Jardim - Cactos e Suculentas em Lagoa da Prata - MG",
   "keywords": [
     "site",
     "institucional",
@@ -21,6 +21,7 @@
     "lint": "eslint \"src/**/*.{ts,tsx}\" --max-warnings=0",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --coverage",
+    "sync:reviews": "node scripts/sync_google_reviews.mjs",
     "deploy": "wrangler pages deploy dist --project-name=newmeujardimcactoseesuculentas --branch=main"
   },
   "dependencies": {

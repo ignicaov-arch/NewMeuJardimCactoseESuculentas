@@ -69,12 +69,7 @@
 .linha-tempo h3 { font-size: 32px; line-height: 1.12; }
 .linha-tempo p { margin-top: 10px; color: var(--texto-suave); max-width: 36em; }
 
-.depoimentos { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(44px, 5vw, 84px) clamp(32px, 5vw, 76px); margin-top: clamp(36px, 5vw, 56px); }
-.depo { text-align: center; }
-.depo--grande { grid-column: 1 / -1; max-width: 980px; margin-inline: auto; padding-bottom: clamp(44px, 5vw, 76px); border-bottom: 1px solid var(--linha); }
-.depo p { font-size: clamp(26px, 2.5vw, 34px); line-height: 1.26; font-style: italic; }
-.depo--grande p { font-size: clamp(32px, 4vw, 56px); line-height: 1.14; }
-.depo footer { margin-top: 20px; font-size: 11.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--texto-suave); }
+/* Grid de depoimentos substituido pelo carrossel duplo em testimonials.css */
 
 .faq { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(32px, 6vw, 100px); align-items: start; }
 .faq .cabeca { margin-bottom: 0; }

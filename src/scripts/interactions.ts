@@ -1,6 +1,7 @@
 import { getStoreStatus } from '../domain/schedule';
 import { buildInquiryMessage, buildWhatsAppUrl, sanitizeUrl } from '../domain/whatsapp';
 import { setupLgpdConsent } from './lgpdConsent';
+import { setupGoogleReviewsMarquee } from './reviewsMarquee';
 
 function setupHeaderNavigation(): void {
   const topo = document.getElementById('topo');
@@ -100,3 +101,4 @@ setupWhatsAppTriggers();
 setupInquiryForm();
 setupLiveStoreBadge();
 setupLgpdConsent();
+setupGoogleReviewsMarquee();
